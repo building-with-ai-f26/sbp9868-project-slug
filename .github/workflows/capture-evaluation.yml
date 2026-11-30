@@ -1,0 +1,29 @@
+name: Render the published scorecard
+on: [push]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Capture the exact evaluation table with Chromium
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("docs/build-4-evaluation.html").read_text()
+          table = re.search(r"<table[\s\S]*?</table>", source)[0]
+          assert "Pending" not in table
+          styles = re.search(r"<style>[\s\S]*?</style>", source)[0]
+          Path("capture.html").write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8">' + styles + '<main><p>CYBEREYE · BUILD 4 · TRACK A</p><h1>Output quality scorecard</h1><p>Ten live inputs · November 30, 2026 · Each cell shows before → after. 1 = pass, 0 = fail.</p>' + table + '</main></html>')
+          PY
+          google-chrome --headless --disable-gpu --no-sandbox --hide-scrollbars --window-size=1050,890 --screenshot=/tmp/scorecard.png "file://$PWD/capture.html"
+          if command -v magick >/dev/null; then magick /tmp/scorecard.png -colors 32 -strip PNG8:scorecard.png; elif command -v convert >/dev/null; then convert /tmp/scorecard.png -colors 32 -strip PNG8:scorecard.png; else cp /tmp/scorecard.png scorecard.png; fi
+          echo "SCORECARD_$(base64 -w0 scorecard.png)_ENDIMAGE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CyberEye-scorecard
+          path: scorecard.png
