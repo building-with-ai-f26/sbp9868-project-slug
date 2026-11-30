@@ -172,7 +172,7 @@
     <section id="live-demo">
       <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
       <p>
-        <strong>Current Status:</strong> Build 2: AI-powered analysis working locally with a real OpenRouter call. The public GitHub Pages demo remains a static preview; to run the AI workflow, launch <code>python3 server.py</code> locally.<br />
+        <strong>Current Status:</strong> CyberEye runs on Render. <a href="./build-4-evaluation.html">See the Build 4 output evaluation</a>.<br />
         <strong>Live app:</strong> <a href="https://cybereye-sbp9868.onrender.com" target="_blank" rel="noopener noreferrer">Open CyberEye</a> &nbsp;·&nbsp; <strong>Run instructions:</strong> <a href="https://github.com/building-with-ai-f26/sbp9868-project-slug#local-setup-build-2-ai-backend" target="_blank" rel="noopener noreferrer">GitHub README</a>
       </p>
       <figure style="margin:20px 0 12px">
@@ -187,10 +187,10 @@
     <!-- LIVING PRD (Updated every week!) -->
     <section id="prd">
       <h2>Living PRD (Product Requirements Document)</h2>
-      <p class="meta">PRD v3 · November 22, 2026</p>
+      <p class="meta">PRD v4 · November 30, 2026</p>
       <p>Classmates should be able to review a message on their phones. GitHub Pages hosts this product page. One free Render Python service hosts the app and its AI route. Screenshots stay in the browser for OCR, and only submitted text goes to OpenRouter. CyberEye has no accounts, database, or file bucket. The server limits analysis attempts and keeps the provider key in its environment. Replay masks inputs and blocks the findings panel.</p>
 
-      <h3>1. Target User &amp; The Job to Be Done</h3>
+      <p><strong>Build 4 requirement.</strong> Judge the exposure created by the requested action, distinguish speaker from recipient, and ground each finding in the actual words. Ordinary reminders can have few visible signals. Missing content should prompt a request for the original text. <a href="./build-4-evaluation.html">Read the rubric and scoring evidence</a>.</p><h3>1. Target User &amp; The Job to Be Done</h3>
       <p><strong>Who is this for?</strong> Initially, friends and NYU Stern classmates who make travel reservations or receive unexpected account, delivery, or payment messages. This is a group I can reach directly to test the workflow. <strong> </strong></p>
       <p><strong>Problem:</strong> Scam messages increasingly resemble legitimate communications from familiar services. Someone may receive a message that refers to a real booking or account and directs them to a convincing-looking verification or payment page. The user has to decide quickly whether the request is authentic, often without knowing which signals to look for.</p>
       <p><strong>The painful "Before" workflow:</strong> A user receives a questionable text, email, or WhatsApp message, searches for the sender or domain, compares it with the official service, and tries to decide whether to open the link. This can be time-consuming and easy to get wrong, especially when the message creates urgency.</p>
@@ -280,17 +280,7 @@
         </ul>
       </div>
 
-      <div class="log-entry">
-        <h3>Build 4 · Test.py: Choose Track A or Track B (Due Nov 30)</h3>
-        <ul>
-          <li><strong>Chosen track:</strong> [A: 10-case domain eval and one outside target-user review; OR B: 3–5 outside users and replay findings]</li>
-          <li><strong>Results and improvements:</strong> [Before/after evidence; for Track B, fixes to the top three friction points]</li>
-          <li><strong>PRD v4 changes:</strong> [What the evidence changed]</li>
-          <li><strong>Cost & time this week:</strong> $[0.00] · [0] hours</li>
-        </ul>
-      </div>
-
-      <div class="log-entry">
+      <div class="log-entry" id="build-4"><h3>Build 4 · Testing output quality</h3><p>Track A · November 30, 2026</p><p>Tested ten synthetic inputs on the live app. The baseline passed 26/40 checks. It invented urgency in a routine statement notice, confused the sender with the recipient of a gift-card request, and labeled a request for a login code insufficient evidence.</p><p>Revised the AI instructions to rate the requested action and anchor each finding in the actual wording. All 17 backend tests passed. The live retest and outside feedback are pending.</p><p>Rate limiting interrupted the baseline after five submissions. We waited for the window to reset and then completed the ten cases. PostHog recorded the Render test session.</p><p><strong>3 hours · $0 additional spend.</strong> <a href="./build-4-evaluation.html">Open the rubric, scorecard, inputs, and baseline excerpts</a>.</p></div><div class="log-entry">
         <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check & 2-Min Video (Due Dec 7)</h3>
         <ul>
           <li><strong>Launch Ops & Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
