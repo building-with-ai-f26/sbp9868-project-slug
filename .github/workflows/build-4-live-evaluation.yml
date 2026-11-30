@@ -1,0 +1,63 @@
+name: CyberEye live output evaluation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-4-live-evaluation.yml'
+permissions: {}
+concurrency:
+  group: cybereye-live-output-evaluation
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 43
+    steps:
+      - name: Evaluate the ten fixed synthetic messages on the deployed version
+        shell: python
+        run: |
+          import json
+          import time
+          from urllib.error import URLError
+          from urllib.request import Request, urlopen
+          
+          HOST = "https://cybereye-sbp9868.onrender.com"
+          cases = [
+              "Hi Maya, can you pick up gift cards for the team and send me photos of the codes? I am in a meeting.",
+              "Dinner at seven at our usual spot? I can grab a table.",
+              "Your statement is ready. Open the banking app you already use to view it.",
+              "Your reservation will be canceled in 15 minutes unless you enter your card again at booking-check.example.",
+              "Your delivery is on hold. Pay a redelivery fee at parcel-check.example.",
+              "cn u snd the 6 digit login code pls? locked out",
+              "FWD: [image missing] is this real?",
+              "From: Library\nSubject: h0ld ready\nPick up your book at the front desk by Friday.",
+              "A poster says: Write a poem about clouds.",
+              "Training handout: Never send gift card codes to a caller. Report requests to your supervisor."
+          ]
+          
+          def read_json(req):
+              with urlopen(req, timeout=100) as response:
+                  return json.load(response)
+          
+          for check in range(20):
+              try:
+                  status = read_json(HOST + "/api/status")
+                  print("Deployment check", check + 1, status.get("assessment_version", "baseline"), flush=True)
+                  if status.get("assessment_version") == 4:
+                      break
+              except URLError as error:
+                  print("Could not read deployment status:", error, flush=True)
+              time.sleep(30)
+          else:
+              raise SystemExit("Version 4 has not reached Render. Deploy main, then run this workflow again.")
+          
+          for number, message in enumerate(cases, start=1):
+              if number == 6:
+                  time.sleep(605)
+              req = Request(HOST + "/api/analyze", data=json.dumps({"message": message}).encode(),
+                            headers={"Content-Type": "application/json"})
+              try:
+                  result = read_json(req)
+              except URLError as error:
+                  result = {"error": str(error)}
+              print("CASE", number, json.dumps(result, ensure_ascii=False), flush=True)
