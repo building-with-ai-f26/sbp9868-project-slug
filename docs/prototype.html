@@ -64,9 +64,9 @@
     <h1>Spot suspicious messages before you click.</h1>
     <p class="intro">Paste a text, email, or chat message—or upload a screenshot. CyberEye checks for scam indicators and explains what to verify next.</p>
     <div class="panels">
-      <section class="panel">
-        <div class="step">01 / Input</div><h2>Check a message</h2>
-        <p class="hint">Paste a message or extract text from a screenshot (PNG/JPG/WebP/BMP, up to 10 MB). Screenshot text is extracted on your device. Review the text before analyzing. Only the submitted text goes to OpenRouter, not the image. Do not include sensitive personal information. Links are never opened.</p>
+      <section class="panel" id="editor">
+        <div class="step">01 / Input</div><h2><span id="turn-title">Check a message</span></h2>
+        <p class="hint">Paste a message or extract text from a screenshot (PNG/JPG/WebP/BMP, up to 10 MB). Screenshot text is extracted on your device. Review the text before analyzing. Each check sends the submitted conversation text to OpenRouter. Refreshing clears this conversation. Do not include sensitive personal information. Links are never opened.</p>
         <div class="upload-row">
           <button type="button" id="upload-screenshot" class="upload-button" data-ph-no-capture>Upload screenshot</button>
           <input type="file" id="screenshot-file" data-ph-no-capture accept="image/png,image/jpeg,image/webp,image/bmp" hidden aria-label="Select screenshot to extract text">
@@ -81,11 +81,15 @@
         <div class="step">02 / Explanation</div>
         <div class="result-head"><h2>Preliminary risk signals</h2><span class="risk" id="risk">Not analyzed</span></div>
         <p class="hint" id="summary">Click Analyze to request an AI-generated assessment. The output is advisory and may be wrong.</p>
+        <p id="transition" hidden></p><blockquote id="quote" hidden></blockquote>
         <div id="findings"></div>
         <p class="hint" id="usage-info" aria-live="polite"></p>
         <div class="safe"><strong>Recommended next step:</strong> <span id="advice">Verify requests inside the official app or website you open yourself, rather than using message links.</span></div>
+        <button id="follow" hidden>Add follow-up message</button>
       </section>
     </div>
+    <button id="reset" class="upload-button" hidden>Start a new conversation</button>
+    <p><a href="./build-4-evaluation.html#conversation-cases">Conversation evaluation scorecard</a></p>
     <p class="foot">Screenshot OCR downloads a browser text-recognition library on first use, but does not upload the image. This tool does not open links, verify senders, sandbox URLs, or access messaging accounts. Low risk does not mean safe.</p>
   </main>
   <script>
@@ -96,6 +100,17 @@
     const findings = $('findings');
     const usageInfo = $('usage-info');
     const advice = $('advice');
+
+    const history = [];
+    let previousBadge = '';
+    $('reset').onclick = () => { location.reload(); };
+    $('follow').onclick = () => {
+      $('follow').hidden = true;
+      $('editor').hidden = false;
+      $('message').value = '';
+      $('turn-title').textContent = 'Add message ' + (history.length + 1);
+      $('message').focus();
+    };
 
     function addFinding(title, explanation) {
       const box = document.createElement('div');
@@ -115,6 +130,10 @@
         return;
       }
       button.disabled = true;
+      $('upload-screenshot').disabled = true;
+      $('message').readOnly = true;
+      $('transition').hidden = true;
+      $('quote').hidden = true;
       button.textContent = 'Analyzing with AI…';
       risk.className = 'risk';
       risk.textContent = 'Processing';
@@ -126,7 +145,7 @@
         const response = await fetch('/api/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message })
+          body: JSON.stringify({ message, history })
         });
         let data;
         try { data = await response.json(); }
@@ -135,6 +154,17 @@
         const names = { high: 'Elevated risk', medium: 'Caution advised', low: 'Few visible signals', unclear: 'Insufficient evidence' };
         risk.className = 'risk ' + (data.risk_level === 'unclear' ? 'medium' : data.risk_level);
         risk.textContent = names[data.risk_level] || 'Review needed';
+        if (history.length) {
+          $('transition').textContent = 'What changed? ' + previousBadge + ' → ' + risk.textContent;
+          $('transition').hidden = false;
+          $('quote').textContent = '“' + data.latest_quote + '”';
+          $('quote').hidden = false;
+        }
+        previousBadge = risk.textContent;
+        history.push(message);
+        $('editor').hidden = true;
+        $('follow').hidden = history.length >= 10;
+        $('reset').hidden = false;
         summary.textContent = data.summary;
         for (const item of data.indicators || []) addFinding(item.title, item.explanation);
         if (!data.indicators?.length) addFinding('Limited visible evidence', 'No specific indicators were identified from the pasted text.');
@@ -162,6 +192,8 @@
         window.posthog?.capture('analysis_failed', { source: 'analysis_app' });
       } finally {
         button.disabled = false;
+        $('message').readOnly = false;
+        $('upload-screenshot').disabled = false;
         button.textContent = 'Analyze message';
       }
     }

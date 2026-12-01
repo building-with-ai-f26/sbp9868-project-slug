@@ -13,6 +13,21 @@ import server
 
 
 class CyberEyeTests(unittest.TestCase):
+    def test_invalid_history_rejected_before_inference(self):
+        for history in (None, "a string", ["  "], ["hello"] * 10, ["x" * 5000]):
+            with self.subTest(history_type=type(history)), self.assertRaises(server.AnalysisError) as caught:
+                server.analyze_message("Follow-up", history)
+            self.assertEqual(caught.exception.status, 400)
+
+    def test_evidence_must_appear_in_latest_turn(self):
+        result = {"risk_level": "low", "summary": "Routine update.", "indicators": [],
+                  "next_step": "Collect the delivery if expected.", "latest_quote": "front desk"}
+        response = {"choices": [{"message": {"content": json.dumps(result)}}]}
+        parsed = server.parse_model_response(response, "The parcel is at the front desk.")
+        self.assertEqual(parsed["latest_quote"], "front desk")
+        with self.assertRaises(server.AnalysisError):
+            server.parse_model_response(response, "Are you there?")
+
     def test_empty_message_rejected(self):
         with self.assertRaises(server.AnalysisError) as caught:
             server.validate_message("   ")
