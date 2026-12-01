@@ -218,7 +218,7 @@
       <div class="grid-2">
         <div class="stat-box">
           <div class="stat-label">Cumulative Build Spend</div>
-          <div class="stat-value">TBD</div>
+          <div class="stat-value">$20</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Observed API Cost Per AI Run</div>
@@ -233,7 +233,7 @@
           <div class="stat-value">TBD</div>
         </div>
       </div>
-      <p class="meta"><strong>Observed inference unit economics:</strong> One successful OpenRouter free-route analysis used 1,610 total tokens and returned API cost $0.000000 (model: <code>dots-studio/dots-3-note-preview:free</code>). This is one sample, not a guaranteed future rate; free-model availability and limits may change. GitHub Pages and the local Python backend have no separately billed hosting in this build. Engineering hours, subscription allocation, and total historical project spend require confirmation against actual records.</p>
+      <p class="meta"><strong>Observed inference unit economics:</strong> One successful OpenRouter free-route analysis used 1,610 total tokens and returned API cost $0.000000 (model: <code>dots-studio/dots-3-note-preview:free</code>). This is one sample, not a guaranteed future rate; free-model availability and limits may change. GitHub Pages and the local Python backend have no separately billed hosting in this build. One $20 coding-agent subscription covered Builds 1–3. Build 4 added $0.</p>
     </section>
 
     <!-- WEEKLY BUILD LOG (Updated at least twice a week via Git commits) -->
@@ -249,7 +249,7 @@
           <li><strong>Things learned with AI:</strong> GitHub stores the source files while GitHub Pages publishes the static website; the public PRD and working prototype can be separate HTML pages. I also learned why a small, testable workflow is a more useful starting point than trying to build an automated scam-detection platform immediately.</li>
           <li><strong>What broke / changed in PRD:</strong> The initial concept included automatic messaging-app integration and sandboxing suspicious links, but neither is implemented in Build 1. I narrowed the first version to manual copy-and-paste analysis and clarified that current checks are rule-based, not AI-powered. </li>
           <li><strong>Testing &amp; feedback:</strong> The prototype includes a sample booking-payment scam message.</li>
-          <li><strong>Cost &amp; time this week:</strong> <strong>3 hours</strong>. The browser prototype used no paid inference or API calls. Coding-agent subscription and other spending are pending confirmation.</li>
+          <li><strong>Cost &amp; time this week:</strong> <strong>3 hours</strong>. The browser prototype used no paid inference or API calls. The $20 coding-agent subscription covered Builds 1–3. Other expenses totaled $0.</li>
           <li><strong>Course setup:</strong> Created the PostHog account.</li>
         </ul>
       </div>
@@ -265,7 +265,7 @@
           <li><strong>Analytics:</strong> PostHog events on both the public Product Page and local app were verified: pageviews, a Product Page click, local analysis button clicks, <code>analysis_started</code>, <code>analysis_completed</code>, and previous <code>analysis_failed</code> events. Session replay was confirmed working. Raw message content should not be recorded in analytics, and replay masking should be inspected.</li>
           <li><strong>Problems and fixes:</strong> Encountered a stray duplicate JavaScript block, a broken cost-display string that prevented clicks, free-model latency, Python HTTPS certificate verification failure, and empty or badly formatted model responses. Fixed the markup/JavaScript, installed Python certificates locally, expanded the output budget, and improved JSON parsing and error reporting. Automated tests now pass.</li>
           <li><strong>Lesson / PRD change:</strong> A real model call proves the workflow can run, but not that results are accurate. One response incorrectly labeled a personalized greeting as generic. Adding screenshots reduces input friction but creates another risk: OCR may omit or misread crucial words, names, or URLs. Requiring a review step before analysis helps make these errors visible. Build 3 should test OCR quality, realistic benign and malicious examples, unsupported AI claims, and uncertainty. No inbox integrations, URL detonation, or automatic blocking are included.</li>
-          <li><strong>Cost &amp; time:</strong> Confirmed successful free-model inference: <strong>$0.000000 for 1,610 tokens</strong>. The new screenshot OCR uses browser-side Tesseract.js and does not add a separate paid image-analysis API call; it does download OCR assets on first use. Public GitHub Pages / locally run server: no separately billed hosting for this build. <strong>Previously reported development: 2 hours</strong>; time spent on the November 16 OCR feature is <strong>not yet separately confirmed</strong>. <strong>Other agent/subscription expenditure and cumulative cost: [confirm actual amount]</strong>.</li>
+          <li><strong>Cost &amp; time:</strong> Confirmed successful free-model inference: <strong>$0.000000 for 1,610 tokens</strong>. The new screenshot OCR uses browser-side Tesseract.js and does not add a separate paid image-analysis API call; it does download OCR assets on first use. Public GitHub Pages / locally run server: no separately billed hosting for this build. <strong>Previously reported development: 2 hours</strong>; time spent on the November 16 OCR feature is <strong>not yet separately confirmed</strong>. <strong>Additional Build 2 spend was $0. Cumulative spend was $20, including the subscription recorded in Build 1</strong>.</li>
           <li><strong>Submission evidence:</strong> The redacted screenshot of successful AI analysis is embedded in the Product Showcase. The screenshot-upload feature was committed and tested on November 16, following separate November 15 development commits. Submit the Product Page URL, repository URL, and PostHog events screenshot in Icerynk; capture a new upload-workflow screenshot if useful.</li>
         </ul>
       </div>
@@ -275,7 +275,7 @@
         <ul>
           <li><strong>What shipped:</strong> Deployed the Python app to Render. Both text and screenshot workflows returned real AI assessments. The live security test returned HTTP 429 on attempts 6–30. <a href="./images/CyberEye-live-429.png">View the security test result</a> and the <a href="https://github.com/building-with-ai-f26/sbp9868-project-slug/blob/main/SECURITY.md">coding-agent security review</a>.</li>
           <li><strong>What broke / changed in PRD:</strong> The static preview could not call the Python route. The deployment now serves the app and API together. Input masking alone left generated findings visible in replay.</li>
-          <li><strong>Cost &amp; time this week:</strong> Both live AI checks displayed $0.000000; the rate-limit test used empty requests. Total spend and student hours await confirmation.</li>
+          <li><strong>Cost &amp; time this week:</strong> Both live AI checks displayed $0.000000; the rate-limit test used empty requests. Build 3 took 2 hours and added $0 in expenses. Cumulative spend was $20.</li>
         </ul>
         <details>
           <summary>Verified PostHog events from Render</summary>
