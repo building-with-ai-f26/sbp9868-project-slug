@@ -18,3 +18,12 @@
 On November 22, 2026, the [Render app](https://cybereye-sbp9868.onrender.com) returned an AI assessment for a synthetic payment-verification message. In a 390 × 844 browser viewport, OCR extracted “MEET AT NOON” from a synthetic screenshot and the app returned a second assessment. Both displayed an inference cost of $0.000000. The test used browser phone emulation. A classmate’s physical-phone check and visual replay masking review remain open.
 
 The limiter test used empty JSON to exercise validation and throttling without using model credits. The linked screenshot is a browser capture of the live-test report generated from the recorded HTTP responses.
+
+## Coding-agent review update · December 1, 2026
+
+Reviewed the current analysis handler, browser rendering, OCR flow, and analytics settings in source. Cross-checked the production findings against the November 22 test and PostHog records.
+
+- **Provider and input handling.** The assistant accepts text through the same-origin analysis route. The handler bounds the request body and message length, and sends validated text to a fixed HTTPS OpenRouter endpoint. The provider credential stays in the server environment. Browser-side OCR supplies editable text, and the user chooses when to submit it.
+- **Untrusted model output.** The server validates model response fields. The browser inserts generated findings and advice as text. Analysis remains advisory because the model can give incorrect verification advice, as the [Build 4 evaluation](docs/build-4-evaluation.html) documents.
+- **Production analytics.** PostHog captured two completed analyses and a completed OCR workflow from the Render hostname during the original November 22 test. The [Build 3 product log](https://building-with-ai-f26.github.io/sbp9868-project-slug/#build-3) records the event times. A visual replay review is still needed to confirm that pasted text, OCR output, and generated findings stay hidden.
+- **Remaining verification.** The recorded abuse-control test covers one visitor on one Render instance. The existing audit documents the shared-network and restart limitations. The assigned physical-phone check remains open.
