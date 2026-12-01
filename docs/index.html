@@ -243,15 +243,14 @@
 
       <div class="log-entry">
         <h3>Build 1 · Intent.md &amp; Throwaway Prototype (Due Nov 9)</h3>
-        <p class="meta"><strong>Draft log — verify your learning activities, time, costs, and testing before submission.</strong></p>
         <ul>
-          <li><strong>What shipped:</strong> Created a public CyberEye product page and a working, browser-based <a href="./prototype.html" target="_blank" rel="noopener noreferrer">message-analysis demo</a>. Users can paste a message, see warning signs such as urgency or sensitive-data requests, and read practical verification advice. Added an illustrative preview to the Product Showcase. A real browser screenshot is still <strong>TBD</strong>.</li>
+          <li><strong>What shipped:</strong> Created a public CyberEye product page and a working, browser-based <a href="./prototype.html" target="_blank" rel="noopener noreferrer">message-analysis demo</a>. Users can paste a message, see warning signs such as urgency or sensitive-data requests, and read practical verification advice. The <a href="./images/cybereye-build2-screenshot-redacted.webp">Product Showcase screenshot</a> shows CyberEye running and was captured during the November 15 follow-up.</li>
           <li><strong>How I used AI:</strong> Used ChatGPT to work through the GitHub project setup, narrow the MVP, and help write the prototype and product-page content.</li>
           <li><strong>Things learned with AI:</strong> GitHub stores the source files while GitHub Pages publishes the static website; the public PRD and working prototype can be separate HTML pages. I also learned why a small, testable workflow is a more useful starting point than trying to build an automated scam-detection platform immediately.</li>
           <li><strong>What broke / changed in PRD:</strong> The initial concept included automatic messaging-app integration and sandboxing suspicious links, but neither is implemented in Build 1. I narrowed the first version to manual copy-and-paste analysis and clarified that current checks are rule-based, not AI-powered. </li>
           <li><strong>Testing &amp; feedback:</strong> The prototype includes a sample booking-payment scam message.</li>
-          <li><strong>Cost &amp; time this week:</strong> Browser prototype: no paid inference/API calls. Coding-agent or subscription spend: <strong>[$20/month]</strong>. Other costs: <strong>[TBD]</strong>. Your work time: <strong>[3 hours]</strong>.</li>
-          <li><strong>Course practice:</strong> Terminus Episodes 1 and 2: <strong>[TBD]</strong>. PostHog account: <strong>[created]</strong>. Pod feedback: <strong>[not yet collected]</strong>.</li>
+          <li><strong>Cost &amp; time this week:</strong> <strong>3 hours</strong>. The browser prototype used no paid inference or API calls. Coding-agent subscription and other spending are pending confirmation.</li>
+          <li><strong>Course setup:</strong> Created the PostHog account.</li>
         </ul>
       </div>
 
@@ -271,13 +270,29 @@
         </ul>
       </div>
 
-      <div class="log-entry">
+      <div class="log-entry" id="build-3">
         <h3>Build 3 · Build.exe: The Core Workflow (Due Nov 23)</h3>
         <ul>
-          <li><strong>What shipped:</strong> Deployed the Python app to Render. Both text and screenshot workflows returned real AI assessments. The live security test returned HTTP 429 on attempts 6–30. <a href="./images/CyberEye-live-429.png">View the security test result</a>.</li>
+          <li><strong>What shipped:</strong> Deployed the Python app to Render. Both text and screenshot workflows returned real AI assessments. The live security test returned HTTP 429 on attempts 6–30. <a href="./images/CyberEye-live-429.png">View the security test result</a> and the <a href="https://github.com/building-with-ai-f26/sbp9868-project-slug/blob/main/SECURITY.md">coding-agent security review</a>.</li>
           <li><strong>What broke / changed in PRD:</strong> The static preview could not call the Python route. The deployment now serves the app and API together. Input masking alone left generated findings visible in replay.</li>
           <li><strong>Cost &amp; time this week:</strong> Both live AI checks displayed $0.000000; the rate-limit test used empty requests. Total spend and student hours await confirmation.</li>
         </ul>
+        <details>
+          <summary>Verified PostHog events from Render</summary>
+          <p class="meta">PostHog recorded these events on <code>cybereye-sbp9868.onrender.com</code> during the original November 22, 2026 production test. The log shows both completed analyses and the screenshot OCR run.</p>
+          <table>
+            <thead><tr><th scope="col">Time (UTC)</th><th scope="col">PostHog event</th></tr></thead>
+            <tbody>
+              <tr><td><time datetime="2026-11-22T22:00:35.077000Z">22:00:35</time></td><td><code>analysis_started</code></td></tr>
+              <tr><td><time datetime="2026-11-22T22:00:46.163000Z">22:00:46</time></td><td><code>analysis_completed</code></td></tr>
+              <tr><td><time datetime="2026-11-22T22:01:56.767000Z">22:01:56</time></td><td><code>screenshot_ocr_started</code></td></tr>
+              <tr><td><time datetime="2026-11-22T22:01:57.912000Z">22:01:57</time></td><td><code>screenshot_ocr_completed</code></td></tr>
+              <tr><td><time datetime="2026-11-22T22:02:31.064000Z">22:02:31</time></td><td><code>analysis_started</code></td></tr>
+              <tr><td><time datetime="2026-11-22T22:02:37.801000Z">22:02:37</time></td><td><code>analysis_completed</code></td></tr>
+            </tbody>
+          </table>
+          <p class="meta"><a href="https://us.posthog.com/project/721431/activity/explore">Open PostHog activity</a> (project access required).</p>
+        </details>
       </div>
 
       <div class="log-entry" id="build-4"><h3>Build 4 · Testing output quality</h3><p>Track A · November 30, 2026</p><p>Tested ten synthetic inputs on the live app. The baseline passed 26/40 checks. It invented urgency in a routine statement notice, confused the sender with the recipient of a gift-card request, and labeled a request for a login code insufficient evidence.</p><p>Revised the AI instructions to rate the requested action and anchor each finding in the actual wording. All 17 backend tests passed. After deploying to Render, we retested the same ten inputs. The rubric score rose from 26/40 to 33/40, and the risk badge matched the expected range in 10/10 cases, up from 4/10. The revised app flagged the login-code request as high risk and treated the bank statement as routine. One answer still implied gift-card codes could be shared after verification, which failed the next-step rule. Outside feedback is pending.</p><p>Rate limiting interrupted the baseline after five submissions. We waited for the window to reset and then completed the ten cases. PostHog recorded the Render test session.</p><p><strong>3 hours · $0 additional spend.</strong> <a href="./build-4-evaluation.html">Open the rubric, scorecard, inputs, and baseline excerpts</a>.</p></div><div class="log-entry">
